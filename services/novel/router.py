@@ -16,14 +16,41 @@ def _extract_json_str(raw: str) -> str:
     return raw.strip()
 
 
-def _repair_json(s: str) -> str:
-    """途中で切れたJSONを閉じ括弧で補完して修復する。"""
-    s = s.strip().rstrip(",").rstrip()
+def _close_open_brackets(s: str) -> str:
+    """Open brackets in s (ignoring string contents) and append matching closers."""
     stack: list[str] = []
     in_string = False
     escape_next = False
-    last_valid = 0
+    for ch in s:
+        if escape_next:
+            escape_next = False
+            continue
+        if ch == "\\" and in_string:
+            escape_next = True
+            continue
+        if ch == '"':
+            in_string = not in_string
+            continue
+        if in_string:
+            continue
+        if ch in ("{", "["):
+            stack.append(ch)
+        elif ch in ("}", "]") and stack:
+            stack.pop()
+    closing = {"{": "}", "[": "]"}
+    for b in reversed(stack):
+        s += closing[b]
+    return s
 
+
+def _repair_json(s: str) -> str:
+    """途中で壊れたJSONを修復する。最長の有効プレフィックスを試みる。"""
+    s = s.strip()
+
+    # Collect positions of all closing brackets outside strings
+    bracket_positions: list[int] = []
+    in_string = False
+    escape_next = False
     for i, ch in enumerate(s):
         if escape_next:
             escape_next = False
@@ -33,26 +60,25 @@ def _repair_json(s: str) -> str:
             continue
         if ch == '"':
             in_string = not in_string
-            if not in_string:
-                last_valid = i + 1
             continue
         if in_string:
             continue
-        if ch in ("{", "["):
-            stack.append(ch)
-        elif ch in ("}", "]"):
-            if stack:
-                stack.pop()
-                last_valid = i + 1
+        if ch in ("}", "]"):
+            bracket_positions.append(i)
 
-    if in_string:
-        s = s[:last_valid]
+    # Try each prefix from longest to shortest
+    for pos in reversed(bracket_positions):
+        candidate = s[: pos + 1].rstrip(",").rstrip()
+        repaired = _close_open_brackets(candidate)
+        try:
+            result = json.loads(repaired)
+            if isinstance(result, dict) and result:
+                return repaired
+        except json.JSONDecodeError:
+            continue
 
-    s = s.rstrip().rstrip(",")
-    closing = {"{": "}", "[": "]"}
-    for bracket in reversed(stack):
-        s += closing[bracket]
-    return s
+    # Last resort: close open brackets on the full string
+    return _close_open_brackets(s.rstrip(",").rstrip())
 
 
 def _parse_plot_json(raw: str) -> dict:

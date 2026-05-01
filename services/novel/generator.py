@@ -156,5 +156,5 @@ Rules:
     return await ollama.generate(
         prompt=prompt,
         model=model or NOVEL_MODEL,
-        options={"num_predict": 8192, "num_ctx": 8192},
+        options={"num_predict": -1, "num_ctx": 8192},
     )
