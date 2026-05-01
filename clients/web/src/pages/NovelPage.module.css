@@ -1,0 +1,86 @@
+.root { display: flex; flex-direction: column; gap: 20px; }
+
+.breadcrumb { font-size: 13px; color: var(--text2); }
+.breadcrumb a { color: var(--accent); }
+
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); padding-bottom: 0; }
+.tab, .activeTab {
+  padding: 8px 20px;
+  border-radius: var(--radius) var(--radius) 0 0;
+  cursor: pointer;
+  font-size: 14px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text2);
+}
+.activeTab {
+  background: var(--bg2);
+  border-color: var(--border);
+  border-bottom-color: var(--bg);
+  color: var(--text);
+}
+
+.sectionHeader { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.sectionHeader h2 { font-size: 20px; }
+
+.plotContent { display: flex; flex-direction: column; gap: 16px; }
+
+.chapter h3 { font-size: 16px; margin-bottom: 8px; color: var(--accent); }
+.chSummary { font-size: 13px; color: var(--text2); margin-bottom: 12px; }
+
+.episodes { display: flex; flex-direction: column; gap: 8px; }
+.epItem { display: grid; grid-template-columns: 60px 160px 1fr; gap: 8px; font-size: 13px; padding: 6px 8px; background: var(--bg3); border-radius: 4px; }
+.epNum { color: var(--accent); font-weight: 700; }
+.epTitle { font-weight: 600; }
+.epSummary { color: var(--text2); }
+
+.noPlot { text-align: center; padding: 60px; color: var(--text2); line-height: 2; }
+
+.writeTab { display: grid; grid-template-columns: 220px 1fr; gap: 20px; min-height: 600px; }
+
+.sidebar { display: flex; flex-direction: column; gap: 16px; }
+.sidebarTitle { font-size: 14px; font-weight: 700; color: var(--text2); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+
+.epList { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+.epListItem {
+  padding: 8px 10px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 13px;
+  border: 1px solid transparent;
+  transition: background 0.15s;
+}
+.epListItem:hover { background: var(--bg3); }
+.epSelected { background: var(--accent2) !important; border-color: var(--accent); }
+
+.genSettings { display: flex; flex-direction: column; gap: 8px; }
+.genSettings label { margin-top: 4px; }
+
+.editor { display: flex; flex-direction: column; gap: 12px; }
+.editorHeader { display: flex; align-items: center; justify-content: space-between; }
+.editorHeader h2 { font-size: 18px; }
+
+.novelText {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  white-space: pre-wrap;
+  line-height: 2;
+  font-size: 15px;
+  min-height: 400px;
+}
+
+.novelTextarea {
+  min-height: 500px;
+  line-height: 2;
+  font-size: 15px;
+}
+
+.noNovel { text-align: center; padding: 60px; color: var(--text2); line-height: 2; }
+
+.plotTab { display: flex; flex-direction: column; gap: 12px; }
+
+@media (max-width: 768px) {
+  .writeTab { grid-template-columns: 1fr; }
+}

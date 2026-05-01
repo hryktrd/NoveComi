@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(wsl ollama *)",
+      "Bash(wsl bash *)",
+      "WebSearch",
+      "Bash(docker compose *)",
+      "Bash([ -f \"$OUTPUT_FILE\" ])",
+      "Bash([ -f \"$BUILD_FILE\" ])",
+      "Bash(grep -v \"^$\")",
+      "Bash([ -f \"$OUT\" ])",
+      "Bash(grep -v \"^[[:space:]]*$\")"
+    ]
+  }
+}

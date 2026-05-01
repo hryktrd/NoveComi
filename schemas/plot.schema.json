@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "plot.schema.json",
+  "title": "Plot",
+  "description": "作品全体のプロット（章構成＋各話の概要）",
+  "type": "object",
+  "required": ["project_id", "title", "chapters"],
+  "properties": {
+    "project_id": { "type": "string" },
+    "title": { "type": "string" },
+    "genre": { "type": "string" },
+    "world_building": { "type": "string", "description": "世界観・設定" },
+    "main_character": { "type": "string", "description": "主人公" },
+    "theme": { "type": "string", "description": "テーマ" },
+    "summary": { "type": "string", "description": "あらすじ" },
+    "chapters": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/Chapter" }
+    },
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" }
+  },
+  "definitions": {
+    "Chapter": {
+      "type": "object",
+      "required": ["id", "number", "title"],
+      "properties": {
+        "id": { "type": "string" },
+        "number": { "type": "integer", "minimum": 1 },
+        "title": { "type": "string" },
+        "summary": { "type": "string" },
+        "episodes": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/EpisodeSummary" }
+        }
+      }
+    },
+    "EpisodeSummary": {
+      "type": "object",
+      "required": ["id", "number", "title"],
+      "properties": {
+        "id": { "type": "string" },
+        "number": { "type": "integer", "minimum": 1 },
+        "title": { "type": "string" },
+        "summary": { "type": "string" }
+      }
+    }
+  }
+}

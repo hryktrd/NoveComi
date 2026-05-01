@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "scene.schema.json",
+  "title": "Scene",
+  "description": "1シーン（位置・登場人物・台詞・演出）",
+  "type": "object",
+  "required": ["id", "episode_id", "number"],
+  "properties": {
+    "id": { "type": "string" },
+    "episode_id": { "type": "string" },
+    "number": { "type": "integer", "minimum": 1 },
+    "location": { "type": "string", "description": "場所・舞台" },
+    "time_of_day": {
+      "type": "string",
+      "enum": ["朝", "昼", "夕方", "夜", "深夜", "不明"],
+      "description": "時間帯"
+    },
+    "weather": { "type": "string", "description": "天気・環境" },
+    "characters": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "登場人物一覧"
+    },
+    "description": { "type": "string", "description": "シーン全体の説明" },
+    "action": { "type": "string", "description": "主なアクション・出来事" },
+    "dialogues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["character", "text"],
+        "properties": {
+          "character": { "type": "string" },
+          "text": { "type": "string" },
+          "emotion": { "type": "string", "description": "感情・表情" },
+          "is_inner_voice": { "type": "boolean", "description": "内心の声か" }
+        }
+      }
+    },
+    "direction": { "type": "string", "description": "カメラワーク・演出指示" },
+    "mood": { "type": "string", "description": "雰囲気・感情トーン" },
+    "pacing": {
+      "type": "string",
+      "enum": ["slow", "normal", "fast", "intense"],
+      "description": "テンポ"
+    }
+  }
+}

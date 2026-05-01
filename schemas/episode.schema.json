@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "episode.schema.json",
+  "title": "Episode",
+  "description": "1話分のプロット（シーン一覧）",
+  "type": "object",
+  "required": ["id", "project_id", "chapter_id", "number", "title", "scenes"],
+  "properties": {
+    "id": { "type": "string" },
+    "project_id": { "type": "string" },
+    "chapter_id": { "type": "string" },
+    "number": { "type": "integer", "minimum": 1 },
+    "title": { "type": "string" },
+    "summary": { "type": "string" },
+    "scenes": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/Scene" }
+    },
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" }
+  },
+  "definitions": {
+    "Scene": {
+      "type": "object",
+      "required": ["id", "number"],
+      "properties": {
+        "id": { "type": "string" },
+        "number": { "type": "integer", "minimum": 1 },
+        "location": { "type": "string", "description": "場所・舞台" },
+        "time_of_day": { "type": "string", "description": "時間帯" },
+        "characters": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "登場人物"
+        },
+        "description": { "type": "string", "description": "シーンの説明" },
+        "dialogues": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/Dialogue" }
+        },
+        "direction": { "type": "string", "description": "演出・カメラ指示" },
+        "mood": { "type": "string", "description": "雰囲気・感情" }
+      }
+    },
+    "Dialogue": {
+      "type": "object",
+      "required": ["character", "text"],
+      "properties": {
+        "character": { "type": "string" },
+        "text": { "type": "string" },
+        "emotion": { "type": "string" }
+      }
+    }
+  }
+}

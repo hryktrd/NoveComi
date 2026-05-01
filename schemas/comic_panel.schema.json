@@ -1,0 +1,65 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "comic_panel.schema.json",
+  "title": "ComicPanel",
+  "description": "漫画1コマの構成情報",
+  "type": "object",
+  "required": ["id", "panel_number", "composition"],
+  "properties": {
+    "id": { "type": "string" },
+    "panel_number": { "type": "integer", "minimum": 1 },
+    "page_number": { "type": "integer", "minimum": 1 },
+    "composition": {
+      "type": "string",
+      "description": "構図・アングル（例：俯瞰、アオリ、水平、クローズアップ）"
+    },
+    "size": {
+      "type": "string",
+      "enum": ["small", "medium", "large", "full"],
+      "description": "コマサイズ"
+    },
+    "characters": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "登場キャラクター"
+    },
+    "expressions": {
+      "type": "object",
+      "additionalProperties": { "type": "string" },
+      "description": "キャラクターごとの表情（例：{\"主人公\": \"驚き\"}）"
+    },
+    "background": { "type": "string", "description": "背景の説明" },
+    "action": { "type": "string", "description": "コマ内のアクション" },
+    "speech_bubbles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["character", "text", "bubble_type"],
+        "properties": {
+          "character": { "type": "string" },
+          "text": { "type": "string" },
+          "bubble_type": {
+            "type": "string",
+            "enum": ["speech", "thought", "shout", "whisper", "narration"],
+            "description": "吹き出しの種類"
+          }
+        }
+      }
+    },
+    "sound_effects": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "擬音・効果音（例：「ドン！」）"
+    },
+    "image_prompt": {
+      "type": "string",
+      "description": "画像生成用プロンプト（英語）"
+    },
+    "image_prompt_ja": {
+      "type": "string",
+      "description": "画像生成用プロンプト（日本語）"
+    },
+    "emotion": { "type": "string", "description": "コマの感情・雰囲気" },
+    "scene_id": { "type": "string", "description": "対応するシーンID" }
+  }
+}

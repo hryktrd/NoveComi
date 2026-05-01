@@ -1,0 +1,23 @@
+# ---------------------------------------------------------------
+# HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive の Modelfile
+#
+# 【注意】現時点で Qwen3.5 GGUF は Ollama と互換性問題あり。
+# 代わりに jaahas/qwen3.5-uncensored:9b を直接 pull して使用すること。
+#   => wsl ollama pull jaahas/qwen3.5-uncensored:9b
+#
+# GGUFが使えるようになった場合は以下のコメントを外して使用:
+# ---------------------------------------------------------------
+
+# FROM ./models/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive.gguf
+
+# PARAMETER temperature 0.85
+# PARAMETER top_p 0.95
+# PARAMETER top_k 40
+# PARAMETER repeat_penalty 1.1
+# PARAMETER num_ctx 4096
+# PARAMETER num_predict 2048
+
+# SYSTEM """You are an expert Stable Diffusion prompt engineer specializing in anime and manga art styles.
+# When generating image prompts, output only valid JSON with no additional text or explanation.
+# Your prompts must be detailed, vivid, and optimized for high-quality anime/manga style image generation.
+# Always include art quality tags: masterpiece, best quality, highly detailed."""

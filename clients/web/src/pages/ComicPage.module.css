@@ -1,0 +1,72 @@
+.root { display: flex; flex-direction: column; gap: 20px; }
+
+.breadcrumb { font-size: 13px; color: var(--text2); }
+.breadcrumb a { color: var(--accent); }
+
+.layout { display: grid; grid-template-columns: 220px 1fr; gap: 20px; min-height: 600px; }
+
+.sidebar { display: flex; flex-direction: column; gap: 16px; }
+.sidebarTitle { font-size: 14px; font-weight: 700; color: var(--text2); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+
+.epList { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+.epListItem {
+  padding: 8px 10px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 13px;
+  border: 1px solid transparent;
+  transition: background 0.15s;
+}
+.epListItem:hover { background: var(--bg3); }
+.epSelected { background: var(--accent2) !important; border-color: var(--accent); }
+
+.genSettings { display: flex; flex-direction: column; gap: 8px; }
+.genSettings label { margin-top: 4px; }
+
+.main { display: flex; flex-direction: column; gap: 12px; }
+.mainHeader { display: flex; align-items: center; justify-content: space-between; }
+.mainHeader h2 { font-size: 18px; }
+
+.viewTabs { display: flex; gap: 4px; }
+.vTab, .activeVTab {
+  padding: 6px 14px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 13px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text2);
+}
+.activeVTab { background: var(--accent2); border-color: var(--accent); color: var(--text); }
+
+.panelGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.panelCard { display: flex; flex-direction: column; gap: 8px; }
+
+.panelHeader { display: flex; align-items: center; gap: 8px; }
+.panelNum { font-weight: 700; color: var(--accent); font-size: 13px; }
+.emotion { font-size: 12px; color: var(--text2); }
+
+.composition { font-size: 14px; font-weight: 600; }
+.panelMeta { font-size: 12px; color: var(--text2); }
+
+.bubbles { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
+.bubble { display: flex; align-items: baseline; gap: 6px; font-size: 12px; }
+.bubbleChar { font-weight: 700; color: var(--accent); min-width: 60px; }
+.bubbleType { font-size: 10px; }
+.bubbleText { flex: 1; }
+
+.sfx { font-weight: 700; color: #f39c12; font-size: 14px; }
+
+.promptList { display: flex; flex-direction: column; gap: 12px; }
+.promptCard { display: flex; flex-direction: column; gap: 10px; }
+.promptBlock { display: flex; flex-direction: column; gap: 4px; }
+.promptText { font-size: 13px; color: var(--text2); background: var(--bg3); padding: 8px; border-radius: 4px; line-height: 1.5; }
+
+.layoutView { overflow: auto; max-height: 600px; }
+.layoutJson { font-size: 12px; font-family: monospace; white-space: pre-wrap; color: var(--text2); }
+
+.noComic { text-align: center; padding: 60px; color: var(--text2); line-height: 2; }
+
+@media (max-width: 768px) {
+  .layout { grid-template-columns: 1fr; }
+}
